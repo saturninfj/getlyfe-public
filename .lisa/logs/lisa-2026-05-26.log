@@ -1,0 +1,8 @@
+2026-05-26 01:15:46.878 DEBUG GitHub sync service initialized {"service":"github-sync"}
+2026-05-26 01:15:46.886 DEBUG Starting GitHub sync {"repo":"saturninfj/getlyfe","groupId":"users-pendakisombong-projects-hyperdict"}
+2026-05-26 01:15:47.922 INFO  GitHub sync completed {"imported":0,"updated":0,"skipped":0}
+2026-05-26 01:15:47.992 DEBUG Git triage completed {"total":0,"highInterest":0,"durationMs":15}
+2026-05-26 01:15:48.311 DEBUG GitHub sync service initialized {"service":"github-sync"}
+2026-05-26 01:15:57.022 DEBUG GitHub sync service initialized {"service":"github-sync"}
+2026-05-26 01:15:57.023 DEBUG Using explicit transcript path {"service":"session-capture","path":"/Users/pendakisombong/.claude/projects/-Users-pendakisombong-Projects-hyperdict/bbbdc7f0-df48-44cb-a24b-e981747c330c.jsonl"}
+2026-05-26 01:15:57.025 WARN  Transcript enrichment failed, returning empty result {"service":"transcript-enricher","error":"LLM feature 'extraction' is disabled. Enable with: lisa llm features --enable extraction"}

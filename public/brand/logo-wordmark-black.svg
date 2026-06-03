@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" fill="none">
+  <g transform="translate(2,8)">
+    <path d="M1 16 L6.5 7 L12 16 Z" fill="#000000" opacity="0.42"/>
+    <path d="M11 16 L18 2 L25 16 Z" fill="#000000"/>
+  </g>
+  <text x="40" y="32" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="800" font-size="28" letter-spacing="-1" fill="#000000">get lyfe</text>
+</svg>

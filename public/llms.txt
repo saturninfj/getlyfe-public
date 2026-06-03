@@ -1,0 +1,32 @@
+# Get Lyfe
+
+> Self-custody trading platform built on Hyperliquid. Trade perpetual futures (BTC, ETH, US equity perps like NVDA / HOOD, gold, FX) and prediction markets (elections, BTC price targets, real-world binary questions) — all from one app. Email login, no KYC, no fund custody. Built on Hyperliquid's settlement engine with auto-routing between USDC and USDH so users never have to manage stablecoin splits manually.
+
+Trading wraps the Hyperliquid Exchange API. Funds stay on-chain — Get Lyfe never holds user balances. A 0.05% builder fee is charged on every trade (cheaper than Binance taker at 0.075%). Referral program: 10% of builder fee flows back to the referrer's wallet, automatically, no claim button.
+
+## Core pages
+- [Home](https://getlyfe.xyz/): Landing — pitch + featured markets + login
+- [Docs](https://getlyfe.xyz/docs): How it works — onboarding, fees, self-custody, USDC↔USDH auto-routing, referral program, markets available, security
+- [Markets / Predict](https://getlyfe.xyz/markets): HIP-4 prediction outcome markets (binary YES/NO + multi-outcome buckets), live from Hyperliquid
+- [Perps](https://getlyfe.xyz/perps): Perpetual futures universe (~150+ markets) — crypto majors + US stocks (xyz HIP-3 dex) + commodities
+- [Portfolio](https://getlyfe.xyz/portfolio): User's HL balance, positions, deposits, withdrawals
+- [Leaderboard](https://getlyfe.xyz/leaderboard): Top traders by realized PnL
+
+## Trading flow
+- Login: email or Google via Privy (creates embedded EOA wallet automatically)
+- Approve trading agent: one signature authorizes Get Lyfe to route orders to Hyperliquid
+- Deposit: USDC on Arbitrum (5–30s finality) or any chain via Across bridge
+- Trade: Lite (mobile-optimized) or Pro (dense exchange-style w/ orderbook + chart)
+
+## Security model
+- Embedded wallet keys encrypted client-side with user-chosen 6-digit PIN (PBKDF2 + AES-GCM)
+- Trading agent has scoped permissions, 6-month expiry, max 0.05% fee cap, revocable
+- No custody — funds always on Hyperliquid, settled on-chain
+- Routine security work shipped as GIPs (Get Lyfe Improvement Proposals) on Discord
+
+## Community
+- [Discord](https://discord.gg/YwRhJtXESx): Active support + GIP review + bug reports
+- [Hyperliquid docs](https://hyperliquid.gitbook.io/hyperliquid-docs/): Underlying protocol
+
+## Brand
+Get Lyfe is built for global retail crypto traders, with an initial focus on Southeast Asia (Indonesia, Vietnam, Philippines, Thailand). The product positioning: "cheaper than centralized exchanges + self-custody + multi-market" — perp crypto, US equity perps, prediction markets in one app, no KYC required. Tagline: "Trade anything. Even your grandma can."

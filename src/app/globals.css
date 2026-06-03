@@ -1,0 +1,414 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-mint: var(--mint);
+  --color-mint-bright: var(--mint-bright);
+  --color-mint-dim: var(--mint-dim);
+  --color-crimson: var(--crimson);
+  --color-blue-accent: var(--blue-accent);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ============================================================
+   LITE MODE — softer dark (less aggressive than Pro)
+   Background slightly lighter than Pro #050505, no scanline overlay,
+   softer glassmorphism. Same family as Pro but distinct mood.
+   ============================================================ */
+:root,
+[data-mode="lite"] {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+
+  --card: #131316;
+  --card-foreground: #ffffff;
+  --popover: #131316;
+  --popover-foreground: #ffffff;
+
+  --primary: #00ffa3;            /* mint full strength — dark bg can take it */
+  --primary-foreground: #050505;
+  --secondary: #1a1a1d;
+  --secondary-foreground: #ffffff;
+  --muted: #16161a;
+  --muted-foreground: #8a8a93;
+  --accent: #00ffa3;
+  --accent-foreground: #050505;
+
+  --destructive: #ff3b3b;
+
+  --border: #232328;
+  --input: #1a1a1d;
+  --ring: rgba(0, 255, 163, 0.4);
+
+  --chart-1: #00ffa3;
+  --chart-2: #ff3b3b;
+  --chart-3: #2d9cdb;
+  --chart-4: #808080;
+  --chart-5: #404040;
+
+  --radius: 0.625rem;            /* softer than Pro 0.375 */
+
+  --sidebar: #131316;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00ffa3;
+  --sidebar-primary-foreground: #050505;
+  --sidebar-accent: #1a1a1d;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #232328;
+  --sidebar-ring: rgba(0, 255, 163, 0.4);
+
+  /* Brand palette (semantic) */
+  --mint: #00ffa3;
+  --mint-bright: #5cffc1;
+  --mint-dim: #00cc82;
+  --crimson: #ff3b3b;
+  --blue-accent: #2d9cdb;
+
+  /* Surface tokens — non-transparent (no glassmorphism in Lite) */
+  --surface-1: #131316;
+  --surface-2: #16161a;
+  --surface-3: #1a1a1d;
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-slow: 320ms;
+}
+
+/* ============================================================
+   PRO MODE — edgy crypto-native (dYdX / Hyperliquid feel)
+   Pure black + glassmorphism + electric mint. Power-user opt-in.
+   Also activated for legacy `.dark` selector.
+   ============================================================ */
+.dark,
+[data-mode="pro"] {
+  --background: #050505;
+  --foreground: #ffffff;
+
+  --card: rgba(20, 20, 22, 0.72);            /* glassmorphism */
+  --card-foreground: #ffffff;
+  --popover: #0a0a0a;
+  --popover-foreground: #ffffff;
+
+  --primary: #00ffa3;            /* electric mint */
+  --primary-foreground: #050505;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #141414;
+  --muted-foreground: #808080;
+  --accent: #00ffa3;
+  --accent-foreground: #050505;
+
+  --destructive: #ff3b3b;
+
+  --border: #262626;
+  --input: #1a1a1a;
+  --ring: rgba(0, 255, 163, 0.4);
+
+  --chart-1: #00ffa3;
+  --chart-2: #ff3b3b;
+  --chart-3: #2d9cdb;
+  --chart-4: #808080;
+  --chart-5: #404040;
+
+  --radius: 0.375rem;
+
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00ffa3;
+  --sidebar-primary-foreground: #050505;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #262626;
+  --sidebar-ring: rgba(0, 255, 163, 0.4);
+
+  --mint: #00ffa3;
+  --mint-bright: #5cffc1;
+  --mint-dim: #00cc82;
+  --crimson: #ff3b3b;
+  --blue-accent: #2d9cdb;
+
+  --surface-1: rgba(20, 20, 22, 0.72);
+  --surface-2: rgba(28, 28, 32, 0.85);
+  --surface-3: #1a1a1a;
+
+  --motion-fast: 100ms;
+  --motion-base: 150ms;
+  --motion-slow: 260ms;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+}
+
+/* Subtle scanline / grid overlay — Pro only (terminal vibe).
+   Lite mode is clean, no overlay. */
+/* Lite mode mobile shell — narrow 480px column ONLY below md (767px).
+   Desktop Lite gets the same full-width responsive layout as Pro;
+   it just renders with the Lite palette + Lite component variants. */
+@media (max-width: 767px) {
+  [data-mode="lite"] main.container,
+  [data-mode="lite"] body > div > main.container {
+    max-width: 480px;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom) + 1rem);
+  }
+  /* Pro also shows the bottom tab bar on narrow viewports (md:hidden in
+     TSX). Mirror the clearance so content doesn't slip under it. */
+  [data-mode="pro"] main.container,
+  .dark main.container {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom) + 1rem);
+  }
+}
+
+[data-mode="pro"] body::before,
+.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(to right, var(--mint) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mint) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+}
+
+/* Mint gradient text */
+.mint-text {
+  background: linear-gradient(135deg, #5cffc1 0%, #00ffa3 50%, #00cc82 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Card — adapts to mode.
+   Lite: clean white + soft shadow.
+   Pro:  glassmorphism (semi-transparent + backdrop blur). */
+.term-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: background var(--motion-base), border-color var(--motion-base);
+}
+[data-mode="pro"] .term-card,
+.dark .term-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+[data-mode="lite"] .term-card {
+  /* Soft elevation on dark — barely-there inner shadow to lift surface */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+/* Mint button — adapts to mode for accent variant. */
+.btn-mint {
+  background: var(--mint);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all var(--motion-fast) ease;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mint) 30%, transparent);
+}
+.btn-mint:hover {
+  background: var(--mint-bright);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--mint) 60%, transparent),
+    0 0 24px color-mix(in srgb, var(--mint) 35%, transparent);
+  transform: translateY(-0.5px);
+}
+.btn-mint:disabled {
+  background: #1a1a1a;
+  color: #404040;
+  box-shadow: 0 0 0 1px #262626;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Crimson button */
+.btn-crimson {
+  background: var(--crimson);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.15s ease;
+  box-shadow: 0 0 0 1px rgba(255, 59, 59, 0.3);
+}
+.btn-crimson:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 59, 59, 0.6),
+    0 0 24px rgba(255, 59, 59, 0.35);
+  transform: translateY(-0.5px);
+}
+
+/* Hover glow — mint accent on hover. Uses mode-aware mint var so it
+   works in both Lite (#00b377) and Pro (#00ffa3). */
+.hover-mint {
+  transition: border-color var(--motion-base), box-shadow var(--motion-base),
+              transform var(--motion-base);
+}
+.hover-mint:hover {
+  border-color: color-mix(in srgb, var(--mint) 50%, transparent);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--mint) 12%, transparent),
+              0 0 0 1px color-mix(in srgb, var(--mint) 20%, transparent);
+  transform: translateY(-2px);
+}
+
+/* Hide scrollbars on horizontal-scroll containers */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================================
+   Motion: kinetic hero + ambient scroll reveals.
+   All respect prefers-reduced-motion (single rule at the bottom).
+   ============================================================ */
+
+/* Word-by-word fade-up — used on hero headline. Apply via inline style
+   `animation-delay` per <span> for stagger. */
+@keyframes kinetic-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.kinetic-word {
+  display: inline-block;
+  opacity: 0;
+  animation: kinetic-up 720ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* Ambient hero glow — animated radial mint blob. */
+@keyframes hero-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50%      { opacity: 0.55; transform: scale(1.1); }
+}
+.hero-glow {
+  animation: hero-pulse 8s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* Scroll reveal — sections fade up when entering viewport. Triggered by
+   `data-reveal="visible"` set via IntersectionObserver. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mint gradient text shimmer — slow gradient slide for the accent word. */
+@keyframes mint-shimmer {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.mint-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--mint-dim) 0%,
+    var(--mint) 35%,
+    var(--mint-bright) 50%,
+    var(--mint) 65%,
+    var(--mint-dim) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: mint-shimmer 6s linear infinite;
+}
+
+/* When mint-shimmer is also a kinetic-word, the single-class animation
+ * declaration on .mint-shimmer overrides .kinetic-word's animation and the
+ * word stays stuck at opacity 0. Compose both animations here. */
+.kinetic-word.mint-shimmer {
+  animation:
+    kinetic-up 720ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards,
+    mint-shimmer 6s linear infinite;
+}
+
+/* prefers-reduced-motion: kill all of the above. */
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-word,
+  .hero-glow,
+  .mint-shimmer,
+  [data-reveal] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
